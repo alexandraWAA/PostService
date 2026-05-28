@@ -1,0 +1,58 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">Всего рассылок</h5>
+                <h2 class="display-4">{{ stats.total_mailings }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">Активных рассылок</h5>
+                <h2 class="display-4">{{ stats.active_mailings }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5 class="card-title">Всего клиентов</h5>
+                <h2 class="display-4">{{ stats.total_clients }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4>Последние рассылки</h4>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    {% for mailing in recent_mailings %}
+                    <a href="{% url 'mailing:mailing_detail' mailing.pk %}" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">{{ mailing.message.subject }}</h5>
+                            <small>{{ mailing.get_status_display_with_time }}</small>
+                        </div>
+                        <p class="mb-1">Получателей: {{ mailing.recipients.count }}</p>
+                        <small>С {{ mailing.start_time|date:"d.m.Y H:i" }} по {{ mailing.end_time|date:"d.m.Y H:i" }}</small>
+                    </a>
+                    {% empty %}
+                    <p class="text-muted">Нет созданных рассылок</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
